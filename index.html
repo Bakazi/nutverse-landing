@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUTVERSE — Enter the Nut Dimension</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: #0a0a12;
+  color: #f0e8d8;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* ===== ANIMATED SKY ===== */
+.sky {
+  position: fixed; inset: 0; z-index: -2;
+  background: linear-gradient(135deg, #0a0a12 0%, #1a0a2e 25%, #2d1b4e 50%, #1a0a2e 75%, #0a0a12 100%);
+  background-size: 400% 400%;
+  animation: skyShift 12s ease infinite;
+}
+@keyframes skyShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ===== STARS ===== */
+.stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.star {
+  position: absolute; background: #fff; border-radius: 50%;
+  animation: twinkle var(--dur) ease-in-out infinite alternate;
+}
+@keyframes twinkle { from { opacity: .2; } to { opacity: 1; } }
+
+/* ===== NAV ===== */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 3rem;
+  background: rgba(10,10,18,.55); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,200,80,.15);
+}
+.logo {
+  font-weight: 700; font-size: 1.5rem; letter-spacing: -.5px;
+  background: linear-gradient(90deg, #ffb44a, #ff6b35, #ffb44a);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 30px rgba(255,180,74,.4);
+}
+.logo span { font-size: .7em; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: #c9bfa8; text-decoration: none; font-size: .9rem; font-weight: 500;
+  transition: all .3s; position: relative;
+}
+.nav-links a:hover { color: #ffb44a; text-shadow: 0 0 10px rgba(255,180,74,.5); }
+.nav-links a.active { color: #ffb44a; }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: linear-gradient(90deg, #ffb44a, #ff6b35); transition: width .3s;
+}
+.nav-links a:hover::after { width: 100%; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 2rem; position: relative;
+}
+.hero-badge {
+  font-size: .8rem; letter-spacing: 3px; text-transform: uppercase;
+  color: #ff6b35; margin-bottom: 1.5rem; opacity: 0;
+  animation: fadeUp .8s .2s forwards;
+  border: 1px solid rgba(255,107,53,.3); padding: .4rem 1.2rem;
+  border-radius: 50px; background: rgba(255,107,53,.05);
+}
+.hero h1 {
+  font-size: clamp(3rem, 10vw, 7rem); font-weight: 700; line-height: .95;
+  margin-bottom: 1rem; opacity: 0; animation: fadeUp 1s .4s forwards;
+  letter-spacing: -3px;
+}
+.hero h1 .glow {
+  background: linear-gradient(135deg, #ffb44a 0%, #ff6b35 40%, #e84393 70%, #a29bfe 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 20px rgba(255,107,53,.3));
+  animation: hueRotate 6s linear infinite;
+}
+@keyframes hueRotate {
+  0% { filter: drop-shadow(0 0 20px rgba(255,107,53,.3)) hue-rotate(0deg); }
+  100% { filter: drop-shadow(0 0 20px rgba(255,107,53,.3)) hue-rotate(360deg); }
+}
+.hero p {
+  font-size: clamp(1rem, 3vw, 1.4rem); color: #a8a098;
+ max-width: 520px; margin-bottom: 2.5rem; opacity: 0;
+  animation: fadeUp 1s .6s forwards; font-weight: 300;
+}
+
+/* ===== CTA BUTTONS ===== */
+.cta-row { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; opacity: 0; animation: fadeUp 1s .8s forwards; }
+.btn {
+  padding: 1rem 2.4rem; border-radius: 50px; font-family: inherit;
+  font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer;
+  transition: all .3s; border: none; position: relative; overflow: hidden;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #ff6b35, #e84393); color: #fff;
+  box-shadow: 0 4px 30px rgba(255,107,53,.4);
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 8px 40px rgba(255,107,53,.6);
+}
+.btn-ghost {
+  background: rgba(255,255,255,.05); color: #f0e8d8;
+  border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(10px);
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,.1); transform: translateY(-3px);
+  border-color: rgba(255,180,74,.5);
+}
+.btn::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+  transition: left .5s;
+}
+.btn:hover::before { left: 100%; }
+
+/* ===== FLOATING NUTS ===== */
+.float-nut {
+  position: absolute; font-size: 2.5rem; pointer-events: none;
+  animation: floatUp linear infinite; opacity: 0;
+}
+@keyframes floatUp {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: .7; }
+  90% { opacity: .7; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ===== FEATURES STRIP ===== */
+.features {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem; padding: 4rem 3rem 6rem; max-width: 1100px; margin: 0 auto;
+}
+.feature-card {
+  background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 24px; padding: 2rem; text-align: center;
+  transition: all .4s; backdrop-filter: blur(10px);
+}
+.feature-card:hover {
+  transform: translateY(-8px); border-color: rgba(255,180,74,.3);
+  box-shadow: 0 20px 60px rgba(0,0,0,.3); background: rgba(255,180,74,.03);
+}
+.feature-card .emoji { font-size: 3rem; margin-bottom: 1rem; display: block; }
+.feature-card h3 { font-size: 1.2rem; margin-bottom: .6rem; color: #ffb44a; }
+.feature-card p { font-size: .9rem; color: #8a8a8a; font-weight: 300; line-height: 1.6; }
+
+/* ===== FOOTER ===== */
+footer {
+  text-align: center; padding: 2rem; color: #555; font-size: .8rem;
+  border-top: 1px solid rgba(255,255,255,.05);
+}
+
+/* ===== UTIL ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  .nav-links a { font-size: .8rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="sky"></div>
+<div class="stars" id="stars"></div>
+
+<nav>
+  <div class="logo">🥜 NUT<span>VERSE</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="explore.html">Explore</a></li>
+    <li><a href="join.html">Join</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">⚡ Now in 3 dimensions of crunch</div>
+  <h1>ENTER THE<br><span class="glow">NUT DIMENSION</span></h1>
+  <p>Where squirrels achieve enlightenment through the perfect acorn. A universe built on crunch, glow, and absolute nut supremacy.</p>
+  <div class="cta-row">
+    <a href="explore.html" class="btn btn-primary">Explore the NUTVERSE →</a>
+    <a href="join.html" class="btn btn-ghost">Become a Nut Disciple</a>
+  </div>
+</div>
+
+<div class="features">
+  <div class="feature-card">
+    <span class="emoji">🌰</span>
+    <h3>Quantum Crunch™</h3>
+    <p>Each nut exists in a state of superposition — crunchy AND smooth until you bite. Schrödinger approved.</p>
+  </div>
+  <div class="feature-card">
+    <span class="emoji">🌌</span>
+    <h3>Infinite Nutverse</h3>
+    <p>A procedurally generated universe of 42,069 unique nut dimensions. Every acorn tells a story.</p>
+  </div>
+  <div class="feature-card">
+    <span class="emoji">🐿️</span>
+    <h3>Squirrel DAO</h3>
+    <p>Governed by the Council of Bushy Tails. Every vote matters. Every nut is accounted for.</p>
+  </div>
+</div>
+
+<footer>
+  NUTVERSE™ — A fictional nut-dimensional experience · 2025 · No squirrels were harmed in the making of this site
+</footer>
+
+<script>
+// Generate stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 120; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random() * 3 + 1;
+  star.style.width = size + 'px';
+  star.style.height = size + 'px';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.setProperty('--dur', (Math.random() * 3 + 2) + 's');
+  star.style.animationDelay = Math.random() * 3 + 's';
+  starsEl.appendChild(star);
+}
+
+// Floating nuts
+const nutEmojis = ['🥜', '🌰', '🥜', '🌰', '🥜'];
+function spawnNut() {
+  const nut = document.createElement('div');
+  nut.className = 'float-nut';
+  nut.textContent = nutEmojis[Math.floor(Math.random() * nutEmojis.length)];
+  nut.style.left = Math.random() * 100 + '%';
+  nut.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+  nut.style.animationDuration = (Math.random() * 8 + 6) + 's';
+  document.body.appendChild(nut);
+  setTimeout(() => nut.remove(), 14000);
+}
+setInterval(spawnNut, 800);
+</script>
+</body>
+</html>

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NUTVERSE — Join the Cult of Crunch</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background: #0a0a12;
+  color: #f0e8d8;
+  overflow-x: hidden;
+}
+
+.sky {
+  position: fixed; inset: 0; z-index: -2;
+  background: linear-gradient(180deg, #0a0a12 0%, #1a0a2e 40%, #2d0a3e 70%, #0a0a12 100%);
+  background-size: 100% 200%;
+  animation: skyShift 15s ease infinite;
+}
+@keyframes skyShift { 0%, 100% { background-position: 0% 0%; } 50% { background-position: 0% 100%; } }
+
+.stars { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+.star { position: absolute; background: #fff; border-radius: 50%; animation: twinkle var(--dur) ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: .15; } to { opacity: .9; } }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.2rem 3rem;
+  background: rgba(10,10,18,.55); backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255,200,80,.15);
+}
+.logo {
+  font-weight: 700; font-size: 1.5rem; letter-spacing: -.5px;
+  background: linear-gradient(90deg, #ffb44a, #ff6b35, #ffb44a);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.logo span { font-size: .7em; }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  color: #c9bfa8; text-decoration: none; font-size: .9rem; font-weight: 500;
+  transition: all .3s; position: relative;
+}
+.nav-links a:hover { color: #ffb44a; }
+.nav-links a.active { color: #ffb44a; }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: linear-gradient(90deg, #ffb44a, #ff6b35); transition: width .3s;
+}
+.nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+
+/* ===== HERO ===== */
+.join-hero {
+  padding: 8rem 2rem 2rem; text-align: center;
+}
+.join-hero h1 {
+  font-size: clamp(2.5rem, 7vw, 4.5rem); font-weight: 700; letter-spacing: -2px;
+  margin-bottom: .8rem;
+  background: linear-gradient(135deg, #e84393, #fd79a8, #ff6b35);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.join-hero p { color: #8a8a8a; font-size: 1.1rem; font-weight: 300; max-width: 500px; margin: 0 auto; }
+
+/* ===== FORM CARD ===== */
+.join-form {
+  max-width: 480px; margin: 2rem auto; padding: 2.5rem;
+  background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 32px; backdrop-filter: blur(20px);
+  position: relative; overflow: hidden;
+}
+.join-form::before {
+  content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+  background: conic-gradient(from 0deg, transparent, rgba(232,67,147,.05), transparent, rgba(255,107,53,.05), transparent);
+  animation: spin 10s linear infinite;
+  z-index: -1;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-group { margin-bottom: 1.5rem; }
+.form-group label {
+  display: block; font-size: .75rem; text-transform: uppercase;
+  letter-spacing: 2px; color: #666; margin-bottom: .5rem;
+}
+.form-group input {
+  width: 100%; padding: .9rem 1rem; border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03);
+  color: #f0e8d8; font-family: inherit; font-size: 1rem;
+  transition: all .3s; outline: none;
+}
+.form-group input:focus {
+  border-color: #e84393; box-shadow: 0 0 20px rgba(232,67,147,.2);
+  background: rgba(255,255,255,.05);
+}
+.form-group input::placeholder { color: #444; }
+
+/* ===== QUIZ ===== */
+.quiz-section {
+  max-width: 480px; margin: 0 auto; padding: 0 2rem 1rem;
+}
+.quiz-section h3 {
+  font-size: .8rem; text-transform: uppercase; letter-spacing: 2px;
+  color: #666; margin-bottom: 1rem; text-align: center;
+}
+.quiz-q { margin-bottom: 1.5rem; text-align: center; }
+.quiz-q .question { font-size: 1rem; color: #c9bfa8; margin-bottom: 1rem; font-weight: 300; }
+.quiz-options { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: center; }
+.quiz-opt {
+  padding: .8rem 1.5rem; border-radius: 50px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03);
+  font-family: inherit; font-size: .9rem; color: #c9bfa8;
+  transition: all .3s; user-select: none;
+}
+.quiz-opt:hover { border-color: rgba(232,67,147,.4); color: #fff; transform: scale(1.05); }
+.quiz-opt.selected {
+  background: linear-gradient(135deg, #e84393, #ff6b35);
+  border-color: transparent; color: #fff;
+  box-shadow: 0 4px 20px rgba(232,67,147,.3);
+}
+
+/* ===== SUBMIT ===== */
+.submit-btn {
+  display: block; width: 100%; padding: 1.2rem; border-radius: 50px;
+  border: none; font-family: inherit; font-size: 1.1rem; font-weight: 700;
+  cursor: pointer; transition: all .3s; position: relative; overflow: hidden;
+  background: linear-gradient(135deg, #e84393, #ff6b35); color: #fff;
+  box-shadow: 0 4px 30px rgba(232,67,147,.4);
+}
+.submit-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 40px rgba(232,67,147,.6); }
+.submit-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+.submit-btn::before {
+  content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+  transition: left .5s;
+}
+.submit-btn:hover::before { left: 100%; }
+
+/* ===== SUCCESS SCREEN ===== */
+.success-screen {
+  display: none; text-align: center; padding: 3rem 2rem;
+  animation: fadeIn .6s ease;
+}
+@keyframes fadeIn { from { opacity: 0; transform: scale(.9); } to { opacity: 1; transform: scale(1); } }
+.success-screen .big-emoji {
+  font-size: 6rem; display: block; margin-bottom: 1rem;
+  animation: bounce 1s ease infinite alternate;
+}
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-15px); } }
+.success-screen h2 {
+  font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; letter-spacing: -1px;
+  background: linear-gradient(135deg, #e84393, #ff6b35, #fbbf24);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.success-screen p { color: #8a8a8a; font-weight: 300; margin-bottom: 1.5rem; }
+.success-screen .nut-title {
+  font-size: 1.2rem; color: #fbbf24; font-weight: 700;
+  padding: .8rem 2rem; border-radius: 50px;
+  background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.2);
+  display: inline-block; margin-bottom: 1.5rem;
+}
+.success-screen a { display: inline-block; color: #c9bfa8; text-decoration: none; font-size: .9rem; transition: color .3s; }
+.success-screen a:hover { color: #e84393; }
+
+/* ===== CONFETTI ===== */
+.confetti { position: fixed; width: 10px; height: 10px; pointer-events: none; z-index: 999; animation: confettiFall 3s linear forwards; }
+@keyframes confettiFall { to { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+
+footer {
+  text-align: center; padding: 2rem; color: #555; font-size: .8rem;
+  border-top: 1px solid rgba(255,255,255,.05);
+  margin-top: 3rem;
+}
+
+@media (max-width: 700px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { gap: 1rem; }
+  .join-form { margin: 1rem; padding: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="sky"></div>
+<div class="stars" id="stars"></div>
+
+<nav>
+  <div class="logo">🥜 NUT<span>VERSE</span></div>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="explore.html">Explore</a></li>
+    <li><a href="join.html" class="active">Join</a></li>
+  </ul>
+</nav>
+
+<div class="join-hero">
+  <h1>BECOME A NUT DISCIPLE</h1>
+  <p>Join 42,069 squirrels already enlightened. Take the Nut Radar Quiz to discover your nut personality and claim your place in the Nutverse.</p>
+</div>
+
+<!-- FORM + QUIZ -->
+<div id="joinContent">
+  <div class="join-form">
+    <div class="form-group">
+      <label>Squirrel Name</label>
+      <input type="text" id="name" placeholder="e.g. Sir Crunchalot" autocomplete="off">
+    </div>
+    <div class="form-group">
+      <label>Burrow Email</label>
+      <input type="email" id="email" placeholder="crunch@nutverse.io" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="quiz-section">
+    <h3>🥜 Nut Radar Personality Quiz</h3>
+
+    <div class="quiz-q" data-question="0">
+      <div class="question">What's your ideal morning?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-value="cosmic">🌌 Gazing at the stars</div>
+        <div class="quiz-opt" data-value="inferno">🔥 Forging nuts in fire</div>
+        <div class="quiz-opt" data-value="frost">❄️ Frozen crunch meditation</div>
+        <div class="quiz-opt" data-value="void">🌀 Staring into the void</div>
+      </div>
+    </div>
+
+    <div class="quiz-q" data-question="1">
+      <div class="question">Your friends would say you are...</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-value="cosmic">✨ Mystical &amp; rare</div>
+        <div class="quiz-opt" data-value="inferno">⚡ Bold &amp; intense</div>
+        <div class="quiz-opt" data-value="frost">🧊 Calm &amp; collected</div>
+        <div class="quiz-opt" data-value="void">🤔 Deep &amp; mysterious</div>
+      </div>
+    </div>
+
+    <div class="quiz-q" data-question="2">
+      <div class="question">Preferred crunch level?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-value="cosmic">🌟 Ethereal</div>
+        <div class="quiz-opt" data-value="inferno">💥 Severe</div>
+        <div class="quiz-opt" data-value="frost">🧊 Arctic</div>
+        <div class="quiz-opt" data-value="void">♾️ Infinite</div>
+      </div>
+    </div>
+
+    <div style="padding: 0 2rem 3rem;">
+      <button class="submit-btn" id="submitBtn" disabled>🌰 Reveal My Nut Destiny →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-screen" id="successScreen">
+  <span class="big-emoji" id="bigEmoji">🌰</span>
+  <h2 id="successTitle">WELCOME, DISCIPLE</h2>
+  <p id="successMsg"></p>
+  <div class="nut-title" id="nutTitle"></div>
+  <a href="index.html">← Back to the Nutverse</a>
+</div>
+
+<footer>
+  NUTVERSE™ — Your data is stored in the Great Acorn Tree · 2025 · No squirrels will be spammed
+</footer>
+
+<script>
+// Stars
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 100; i++) {
+  const star = document.createElement('div');
+  star.className = 'star';
+  const size = Math.random() * 2.5 + .5;
+  star.style.width = size + 'px'; star.style.height = size + 'px';
+  star.style.left = Math.random() * 100 + '%';
+  star.style.top = Math.random() * 100 + '%';
+  star.style.setProperty('--dur', (Math.random() * 3 + 1.5) + 's');
+  star.style.animationDelay = Math.random() * 3 + 's';
+  starsEl.appendChild(star);
+}
+
+// Quiz logic
+const answers = [null, null, null];
+const nutProfiles = {
+  cosmic: { emoji: '🌰', title: 'Cosmic Acorn', msg: 'You\'re a rare, mystical squirrel attuned to the quantum vibrations of the Nutverse. The stars align when you crunch.' },
+  inferno: { emoji: '🥜', title: 'Inferno Pecan', msg: 'Bold. Intense. Unstoppable. You don\'t just crunch — you incinerate. Other squirrels bow before your fiery shell.' },
+  frost: { emoji: '🌰', title: 'Frost Hazelnut', msg: 'Cool under pressure, crunch with precision. You freeze time with every bite and never lose your chill.' },
+  void: { emoji: '🥜', title: 'Void Walnut', msg: 'Mysterious. Deep. Others see the shell, but you contain a universe inside. The Nut Void chose you.' },
+};
+
+document.querySelectorAll('.quiz-q').forEach((q, qi) => {
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      answers[qi] = opt.dataset.value;
+      checkForm();
+    });
+  });
+});
+
+function checkForm() {
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const allAnswered = answers.every(a => a !== null);
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  document.getElementById('submitBtn').disabled = !(name && emailValid && allAnswered);
+}
+
+document.getElementById('name').addEventListener('input', checkForm);
+document.getElementById('email').addEventListener('input', checkForm);
+
+document.getElementById('submitBtn').addEventListener('click', () => {
+  // Tally answers
+  const tally = {};
+  answers.forEach(a => tally[a] = (tally[a] || 0) + 1);
+  let winner = Object.keys(tally).sort((a, b) => tally[b] - tally[a])[0];
+  // Tiebreak: pick random among ties
+  const max = tally[winner];
+  const tied = Object.keys(tally).filter(k => tally[k] === max);
+  winner = tied[Math.floor(Math.random() * tied.length)];
+
+  const profile = nutProfiles[winner];
+  const name = document.getElementById('name').value.trim() || 'Anonymous Squirrel';
+
+  // Show success
+  document.getElementById('joinContent').style.display = 'none';
+  document.getElementById('bigEmoji').textContent = profile.emoji;
+  document.getElementById('successTitle').textContent = `WELCOME, ${name.toUpperCase()}`;
+  document.getElementById('successMsg').textContent = profile.msg;
+  document.getElementById('nutTitle').textContent = `You are: ${profile.title}`;
+  document.getElementById('successScreen').style.display = 'block';
+
+  // Confetti
+  const emojis = ['🥜', '🌰', '🌰', '🥜', '🌰', '🥜'];
+  const colors = ['#e84393', '#ff6b35', '#fbbf24', '#6ee7b7', '#a855f7', '#22d3ee'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    if (Math.random() > .5) {
+      c.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      c.style.background = 'transparent'; c.style.fontSize = (Math.random() * 1 + 1) + 'rem';
+    } else {
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+    }
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.top = '-20px';
+    c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    c.style.animationDelay = Math.random() * .5 + 's';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 4000);
+  }
+});
+</script>
+</body>
+</html>
